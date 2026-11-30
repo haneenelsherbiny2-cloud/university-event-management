@@ -1,0 +1,148 @@
+
+@startuml
+
+title University Event Management System - Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' =========================
+' User Classes
+' =========================
+
+abstract class User {
+    - userId : int
+    - fullName : string
+    - universityEmail : string
+    - passwordHash : string
+    - accountStatus : string
+    + login() : bool
+    + logout() : void
+    + updateProfile() : void
+}
+
+class Student {
+    + browseEvents() : void
+    + registerForEvent() : Registration
+    + cancelRegistration() : bool
+    + viewMyRegistrations() : void
+    + downloadCertificate() : void
+}
+
+class EventOrganizer {
+    + createEvent() : Event
+    + updateEvent() : bool
+    + submitForApproval() : bool
+    + viewParticipants() : void
+    + recordAttendance() : void
+}
+
+class UniversityAdmin {
+    + approveEvent() : bool
+    + rejectEvent() : bool
+    + manageUsers() : void
+    + manageCategories() : void
+    + viewPlatformSummary() : void
+}
+
+User <|-- Student
+User <|-- EventOrganizer
+User <|-- UniversityAdmin
+
+' =========================
+' Event Classes
+' =========================
+
+class Event {
+    - eventId : int
+    - title : string
+    - description : string
+    - location : string
+    - startDate : Date
+    - endDate : Date
+    - capacity : int
+    - registrationDeadline : Date
+    - status : string
+    + updateDetails() : bool
+    + checkAvailability() : bool
+    + submitForApproval() : bool
+    + cancelEvent() : bool
+}
+
+class EventCategory {
+    - categoryId : int
+    - categoryName : string
+    - description : string
+    + createCategory() : void
+    + updateCategory() : void
+    + deactivateCategory() : void
+}
+
+EventOrganizer "1" -- "0..*" Event : manages
+EventCategory "1" o-- "0..*" Event : categorizes
+UniversityAdmin "0..1" -- "0..*" Event : reviews
+
+' =========================
+' Registration Classes
+' =========================
+
+class Registration {
+    - registrationId : int
+    - registrationDate : Date
+    - status : string
+    + createRegistration() : bool
+    + cancelRegistration() : bool
+    + validateRegistration() : bool
+}
+
+class QRCode {
+    - qrId : int
+    - qrValue : string
+    - generatedAt : Date
+    + generateCode() : void
+    + validateCode() : bool
+}
+
+Student "1" -- "0..*" Registration : makes
+Event "1" -- "0..*" Registration : receives
+Registration "1" *-- "1" QRCode : owns
+
+' =========================
+' Attendance and Certificate
+' =========================
+
+class AttendanceRecord {
+    - attendanceId : int
+    - attendanceTime : Date
+    - attendanceStatus : string
+    + markAttendance() : bool
+    + checkDuplicate() : bool
+}
+
+class Certificate {
+    - certificateId : int
+    - issueDate : Date
+    - certificateCode : string
+    + generateCertificate() : void
+    + downloadCertificate() : void
+}
+
+Registration "1" *-- "0..1" AttendanceRecord
+Registration "1" *-- "0..1" Certificate
+
+' =========================
+' Notification
+' =========================
+
+class Notification {
+    - notificationId : int
+    - message : string
+    - notificationDate : Date
+    - isRead : bool
+    + sendNotification() : void
+    + markAsRead() : void
+}
+
+User "1" -- "0..*" Notification : receives
+
+@enduml

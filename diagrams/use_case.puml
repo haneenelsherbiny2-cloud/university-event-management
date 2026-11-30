@@ -1,0 +1,63 @@
+
+@startuml
+left to right direction
+
+actor Student
+actor "Event Organizer" as Organizer
+actor "University Admin" as Admin
+
+rectangle "University Event Management System" {
+
+    usecase "Browse Events" as UC1
+    usecase "Search Events" as UC2
+    usecase "Register for Event" as UC3
+    usecase "Cancel Registration" as UC4
+    usecase "View My Registrations" as UC5
+    usecase "Download Certificate" as UC6
+
+    usecase "Create Event" as UC7
+    usecase "Update Event" as UC8
+    usecase "Manage Events" as UC9
+    usecase "View Participants" as UC10
+    usecase "Scan QR Code" as UC11
+    usecase "Record Attendance" as UC12
+    usecase "Generate Attendance Report" as UC13
+
+    usecase "Review Event" as UC14
+    usecase "Approve / Reject Event" as UC15
+    usecase "Manage Users" as UC16
+
+    usecase "Check Event Capacity" as UC17
+    usecase "Generate QR Code" as UC18
+    usecase "Validate QR Code" as UC19
+    usecase "Check Attendance Eligibility" as UC20
+}
+
+Student --> UC1
+Student --> UC2
+Student --> UC3
+Student --> UC4
+Student --> UC5
+Student --> UC6
+
+Organizer --> UC7
+Organizer --> UC8
+Organizer --> UC9
+Organizer --> UC10
+Organizer --> UC11
+Organizer --> UC13
+
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+Admin --> UC13
+
+UC3 ..> UC17 : <<include>>
+UC3 ..> UC18 : <<include>>
+
+UC11 ..> UC19 : <<include>>
+UC11 ..> UC12 : <<include>>
+
+UC6 ..> UC20 : <<include>>
+
+@enduml
