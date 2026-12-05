@@ -1,0 +1,132 @@
+/*Global Styles*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+}
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+.logo{
+    font-size: 26px;
+    font-weight: bold;
+    color:#173B67;
+    letter-spacing: 0.5 px;
+}
+.nav-links{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.nav-links a{
+    text-decoration: none;
+    color:#1E293B;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+.nav-links a:hover{
+    color: #2563EB;
+}
+.nav-buttons{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.login-btn,.register-btn{
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+.login-btn{
+    color: #173B67;
+    border: 1px solid  #173B67;
+}
+.login-btn:hover{
+    background-color: #EAF2FF;
+}
+.register-btn{
+    color: #ffffff;
+    background-color: #2563EB;
+    border: 1px solid #2563EB;
+}
+.register-btn:hover{
+    background-color: #173B67 ;
+    border-color: #173B67;
+}
+.hero{
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    padding: 80px 60px;
+    background-color: #EAF2FF;
+}
+.hero-content{
+    max-width: 700px;
+}
+.hero-subtitle{
+    color: #2563EB;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+.hero-content h1{
+    color: #173B67;
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.hero-content h1 span{
+    color: #2563EB;
+}
+.hero-description{
+    color: #64748B;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+.hero-buttons{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.explore-btn,.learn-btn{
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.explore-btn{
+    color: #ffffff;
+    background-color: #2563EB;
+    border: 1px solid #2563EB;
+}
+.explore-btn:hover{
+    background-color: #173B67;
+    border-color: #173B67;
+}
+.learn-btn{
+    color: #173B67;
+    background-color: transparent;
+    border: 1px solid #173B67;
+}
+.learn-btn:hover{
+    background-color: #ffffff;
+}
