@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Organizer Dashboard | UniEvents</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <!-- QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <script src="JS/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" aria-label="Organizer navigation">
+
+        <div class="logo">
+            UniEvents
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="organizer-dashboard.html">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="login.html" id="organizerLogout">Logout</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <!-- Dashboard Header -->
+        <header class="dashboard-header">
+
+            <h1>Organizer Dashboard</h1>
+
+            <p>
+                Manage your events, participants, and attendance.
+            </p>
+
+        </header>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats" aria-label="Organizer statistics">
+
+            <div class="stat-card">
+                <h3>My Events</h3>
+                <p id="organizerEventsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Participants</h3>
+                <p id="organizerParticipantsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Upcoming Events</h3>
+                <p id="organizerUpcomingCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed Events</h3>
+                <p id="organizerCompletedCount">0</p>
+            </div>
+
+        </section>
+
+        <!-- Event Management -->
+        <section class="organizer-events">
+
+            <div class="section-header">
+
+                <h2>My Events</h2>
+
+                <button type="button" id="addEventBtn">
+                    + Add New Event
+                </button>
+
+            </div>
+
+            <!-- Add / Edit Event Form -->
+            <form id="organizerEventForm" class="event-form" hidden>
+
+                <h3>Create New Event</h3>
+
+                <div class="form-group">
+
+                    <label for="eventName">Event Name</label>
+
+                    <input
+                        type="text"
+                        id="eventName"
+                        placeholder="Enter event name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventCategory">Category</label>
+
+                    <select id="eventCategory" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Career Development">Career Development</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventDescription">Description</label>
+
+                    <textarea
+                        id="eventDescription"
+                        placeholder="Enter event description"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventDate">Event Date</label>
+
+                    <input
+                        type="date"
+                        id="eventDate"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventStartTime">Start Time</label>
+
+                    <input
+                        type="time"
+                        id="eventStartTime"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventEndTime">End Time</label>
+
+                    <input
+                        type="time"
+                        id="eventEndTime"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventLocation">Event Location</label>
+
+                    <input
+                        type="text"
+                        id="eventLocation"
+                        placeholder="Enter event location"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="eventCapacity">Maximum Participants</label>
+
+                    <input
+                        type="number"
+                        id="eventCapacity"
+                        min="1"
+                        placeholder="Enter maximum participants"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="registrationDeadline">Registration Deadline</label>
+
+                    <input
+                        type="datetime-local"
+                        id="registrationDeadline"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="save-event-btn">
+                    Save Event
+                </button>
+
+                <button type="button" id="cancelEventBtn">
+                    Cancel
+                </button>
+
+            </form>
+
+            <!-- Organizer Events List -->
+            <div id="organizerEventsList">
+
+                <p id="noOrganizerEvents">No events available yet.</p>
+
+            </div>
+
+        </section>
+
+        <!-- Participants Management -->
+        <section class="organizer-participants">
+
+            <h2>Manage Participants</h2>
+
+            <div class="form-group">
+
+                <label for="organizerEventSelect">
+                    Select Event
+                </label>
+
+                <select id="organizerEventSelect">
+
+                    <option value="">Select an Event</option>
+
+                </select>
+
+            </div>
+
+            <div class="participants-list">
+
+                <h3>Registered Students</h3>
+
+                <div id="organizerParticipantsList">
+
+                    <p>No participants registered yet.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Attendance Management -->
+        <section class="organizer-attendance">
+
+            <h2>Attendance Management</h2>
+
+            <p>
+                Track student attendance using manual attendance or QR code scanning.
+            </p>
+
+            <div class="form-group">
+
+                <label for="attendanceEventSelect">
+                    Select Event
+                </label>
+
+                <select id="attendanceEventSelect" required>
+
+                    <option value="">Select an Event</option>
+
+                </select>
+
+            </div>
+
+            <!-- QR Code Scanner -->
+            <div class="qr-scanner-section">
+
+                <h3>QR Code Attendance Scanner</h3>
+
+                <p>
+                    Scan a student's registration QR code to record attendance automatically.
+                </p>
+
+                <button type="button" id="startQrScannerBtn">
+                    Start Scanner
+                </button>
+
+                <button type="button" id="stopQrScannerBtn" hidden>
+                    Stop Scanner
+                </button>
+
+                <div
+                    id="qr-reader"
+                    style="width: 100%; max-width: 450px;"
+                ></div>
+
+                <p id="qrScannerResult" aria-live="polite"></p>
+
+            </div>
+
+            <!-- Manual Attendance -->
+            <div class="manual-attendance-section">
+
+                <h3>Manual Attendance</h3>
+
+                <div id="attendanceList">
+
+                    <p>Select an event to manage attendance.</p>
+
+                </div>
+
+                <button type="button" id="saveAttendanceBtn">
+                    Save Attendance
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

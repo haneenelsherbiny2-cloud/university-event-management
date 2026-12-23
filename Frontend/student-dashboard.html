@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | UniEvents</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="JS/script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Student navigation">
+
+            <h2>UniEvents</h2>
+
+            <div>
+                <a href="index.html">Home</a>
+                <a href="login.html">Logout</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Student Welcome Section -->
+        <section class="dashboard-header">
+
+            <h1>Student Dashboard</h1>
+
+            <p id="studentWelcome">
+                Welcome to your personal dashboard!
+            </p>
+
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="dashboard-stats" aria-label="Dashboard statistics">
+
+            <div class="stat-card">
+                <h3>Registered Events</h3>
+                <p id="registeredEventsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Upcoming Events</h3>
+                <p id="upcomingEventsCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>My Certificates</h3>
+                <p id="myCertificatesCount">0</p>
+            </div>
+
+        </section>
+
+        <!-- Available Events -->
+        <section class="available-events">
+
+            <h2>Available Events</h2>
+
+            <div class="event-list" id="availableEventsList">
+                <p id="noAvailableEvents">No approved events are available yet.</p>
+            </div>
+
+        </section>
+
+        <!-- Registered Events -->
+        <section class="my-registered-events">
+
+            <h2>My Registered Events</h2>
+
+            <div id="registeredEventsList">
+
+                <p id="noRegisteredEvents">
+                    You haven't registered for any events yet.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Student Certificates -->
+        <section class="my-certificates">
+
+            <h2>My Certificates</h2>
+
+            <div id="certificatesList">
+
+                <p id="noCertificates">
+                    You don't have any certificates yet.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Event Details Modal -->
+        <div
+            class="modal"
+            id="eventModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle">
+
+            <div class="modal-content">
+
+                <button
+                    type="button"
+                    id="closeModal"
+                    class="close-modal"
+                    aria-label="Close event details">
+
+                    &times;
+
+                </button>
+
+                <h2 id="modalTitle">
+                    Event Details
+                </h2>
+
+                <p id="modalDescription"></p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

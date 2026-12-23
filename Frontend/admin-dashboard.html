@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | UniEvents</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="JS/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar" aria-label="Admin navigation">
+
+            <h2>UniEvents Admin</h2>
+
+            <div>
+                <a href="index.html">Home</a>
+                <a href="login.html">Logout</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Admin Dashboard Header -->
+        <section class="admin-header">
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage university events and student activities.
+            </p>
+
+        </section>
+
+        <!-- Admin Statistics -->
+        <section class="admin-stats" aria-label="Admin statistics">
+
+            <div class="admin-stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h3>Total Events</h3>
+                <p id="totalEvents">0</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h3>Total Registrations</h3>
+                <p id="totalRegistrations">0</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h3>Total Certificates</h3>
+                <p id="totalCertificates">0</p>
+            </div>
+
+        </section>
+
+        <!-- Manage Events -->
+        <section class="manage-events">
+
+            <h2>Manage Events</h2>
+
+            <div
+                class="admin-events-list"
+                id="adminEventsList">
+            </div>
+
+        </section>
+
+        <!-- Manage Students -->
+        <section class="manage-students">
+
+            <h2>Manage Students</h2>
+
+            <div class="admin-students-list" id="adminStudentsList">
+                <p>Loading users...</p>
+            </div>
+
+        </section>
+
+        <!-- Manage Certificates -->
+        <section class="manage-certificates">
+
+            <h2>Manage Certificates</h2>
+
+            <p>
+                View registered participants and print their certificates
+                for each event.
+            </p>
+
+            <div id="adminCertificatesList">
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

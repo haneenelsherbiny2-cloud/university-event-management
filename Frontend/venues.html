@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Venues | UniEvents</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/venues.css">
+
+    <script src="JS/script.js" defer></script>
+    <script src="JS/venues.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <h2>UniEvents</h2>
+
+            <div class="nav-links">
+
+                <a href="index.html">Home</a>
+                <a href="venues.html">College Venues</a>
+                <a href="login.html">Login</a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Venues Header -->
+        <section class="venues-header">
+
+            <h1>Explore College Venues</h1>
+
+            <p>
+                Discover lecture halls and laboratories
+                inside the Faculty of Computers and Information.
+            </p>
+
+        </section>
+
+        <!-- Interactive College Map -->
+        <section class="college-map-section">
+
+            <h2>College Interactive Map</h2>
+
+            <div class="college-map-container">
+
+                <div class="map-wrapper">
+
+                    <img
+                        src="images/mapping.jpeg"
+                        alt="Faculty of Computers and Information college map"
+                        class="college-map"
+                    >
+
+                    <button
+                        type="button"
+                        class="map-marker"
+                        style="left: 73%; top: 68%;"
+                        data-venue="main-hall"
+                        aria-label="View Main Hall details">
+                        1
+                    </button>
+
+                    <button
+                        type="button"
+                        class="map-marker"
+                        style="left: 47%; top: 52%;"
+                        data-venue="lecture-hall-2"
+                        aria-label="View Lecture Hall 2 details">
+                        2
+                    </button>
+
+                    <button
+                        type="button"
+                        class="map-marker"
+                        style="left: 56%; top: 52%;"
+                        data-venue="lecture-hall-1"
+                        aria-label="View Lecture Hall 1 details">
+                        3
+                    </button>
+
+                    <button
+                        type="button"
+                        class="map-marker"
+                        style="left: 47%; top: 44%;"
+                        data-venue="physics-lab-1"
+                        aria-label="View Physics Lab 1 details">
+                        4
+                    </button>
+
+                    <button
+                        type="button"
+                        class="map-marker"
+                        style="left: 54%; top: 44%;"
+                        data-venue="physics-lab-2"
+                        aria-label="View Physics Lab 2 details">
+                        5
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="map-instruction">
+                Select a location on the map to explore its details.
+            </p>
+
+        </section>
+
+        <!-- Selected Venue Details -->
+        <section
+            class="venue-details"
+            id="venueDetails"
+            aria-live="polite">
+
+            <h2>Venue Details</h2>
+
+            <p>
+                Select a venue from the college map to view its information.
+            </p>
+
+        </section>
+
+        <!-- College Location API -->
+        <section class="college-location">
+
+            <h2>College Location</h2>
+
+            <p
+                id="collegeLocationStatus"
+                class="api-status"
+                aria-live="polite">
+
+                College location information will appear here.
+
+            </p>
+
+            <button
+                type="button"
+                id="getCollegeLocationBtn"
+                class="explore-btn">
+
+                Get College Location
+
+            </button>
+
+            <div
+                id="collegeLocationResult"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 UniEvents - University Event Management System
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
